@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Herramientas | Ferretería Industrial & Profesional</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Iconografía -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Hoja de Estilos Externa -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         LOGIN SCREEN
+    ========================================== -->
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fa-solid fa-hammer"></i>
+                <h2>Nova <span>Herramientas</span></h2>
+                <p>Ingresa a tu cuenta para acceder a la plataforma</p>
+            </div>
+            <form onsubmit="iniciarSesion(event)">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="usuario" placeholder="Usuario o Correo" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-login">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+    <div id="main-content">
+        
+        <!-- Header -->
+        <header>
+            <div class="container nav-container">
+                <a href="#inicio" class="logo">
+                    <i class="fa-solid fa-hammer"></i>
+                    <h1>Nova <span>Herramientas</span></h1>
+                </a>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <nav id="nav-menu">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#productos">Productos</a>
+                    <a href="#categorias">Categorías</a>
+                    <a href="#historial">Historial</a>
+                    <a href="#testimonios">Testimonios</a>
+                    <a href="#contacto">Contacto</a>
+                    
+                    <div class="nav-actions">
+                        <!-- Botón Historial -->
+                        <button class="history-icon-btn" onclick="toggleHistory()">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <span>Historial</span>
+                        </button>
+
+                        <!-- Botón Carrito -->
+                        <button class="cart-icon-btn" onclick="toggleCart()">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Carrito</span>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Sidebar / Modal del Carrito -->
+        <div class="cart-overlay" id="cart-overlay">
+            <div class="cart-sidebar">
+                <div class="cart-header">
+                    <h3><i class="fa-solid fa-cart-shopping"></i> Tu Carrito</h3>
+                    <button class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="cart-items" id="cart-items-container">
+                    <!-- Los ítems agregados se insertan aquí con JS -->
+                </div>
+
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span id="cart-total-price">$0.00</span>
+                    </div>
+                    <button class="btn" style="width: 100%;" onclick="procesarPedido()">Procesar Cotización / Compra</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar / Modal del Historial -->
+        <div class="history-overlay" id="history-overlay">
+            <div class="history-sidebar">
+                <div class="history-header">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Historial de Compras</h3>
+                    <button class="close-history" onclick="toggleHistory()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="history-items" id="history-drawer-container">
+                    <!-- Los pedidos anteriores se pintan aquí -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script de JavaScript Externo -->
+    <script src="script.js"></script>
+</body>
+</html>
